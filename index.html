@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía integral de UX · Material de estudio</title>
+<meta name="description" content="Resolución completa del material de evaluación de UX: multiple choice, heurísticas, modelos mentales, entrevistas y plan de medición HEART.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1b18'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='24' fill='%23f3efe7' text-anchor='middle'%3EUX%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Guía integral de UX · Material de estudio">
+<meta property="og:description" content="Multiple choice, heurísticas, modelos mentales, entrevistas y plan HEART. Una página para estudiar y repasar.">
+<meta property="og:type" content="website">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ux-theme');
+      var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var forced = new URLSearchParams(window.location.search).get('theme');
+      document.documentElement.dataset.theme = (forced === 'light' || forced === 'dark') ? forced : (saved || (dark ? 'dark' : 'light'));
+    } catch (e) {}
+  })();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f3efe7;
+  --bg-2: #e9e2d6;
+  --surface: #fffdf8;
+  --surface-2: #f7f2e8;
+  --ink: #1d1b18;
+  --muted: #6f6a60;
+  --line: #d8d0c2;
+  --line-strong: #b9ae9c;
+  --accent: #3f3bd6;
+  --accent-2: #d94f2b;
+  --accent-soft: #e9e7ff;
+  --green: #1f7a55;
+  --green-soft: #e3f4ec;
+  --red: #b93a2f;
+  --red-soft: #fbe7e3;
+  --yellow: #b8860b;
+  --yellow-soft: #fdf3d8;
+  --shadow: 0 18px 45px rgba(29, 27, 24, .09);
+  --radius: 18px;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --dim-happiness: #b07a00;
+  --dim-engagement: #4f4bdb;
+  --dim-adoption: #1f7a55;
+  --dim-retention: #d24a25;
+  --dim-task: #7b4fd6;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141311;
+  --bg-2: #1b1916;
+  --surface: #211f1b;
+  --surface-2: #2a2722;
+  --ink: #f5f0e7;
+  --muted: #b3aa9b;
+  --line: #3a352d;
+  --line-strong: #5a5144;
+  --accent: #9b96ff;
+  --accent-2: #ff8a6b;
+  --accent-soft: #2c2a4a;
+  --green: #6fd3a6;
+  --green-soft: #1d3a2d;
+  --red: #ff8a7a;
+  --red-soft: #3d211d;
+  --yellow: #f2c14e;
+  --yellow-soft: #3a3118;
+  --shadow: 0 18px 45px rgba(0, 0, 0, .35);
+  --dim-happiness: #f2c14e;
+  --dim-engagement: #9b96ff;
+  --dim-adoption: #6fd3a6;
+  --dim-retention: #ff8a6b;
+  --dim-task: #c4a7ff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% -5%, rgba(63, 59, 214, .08), transparent 32rem),
+    radial-gradient(circle at 88% 0%, rgba(217, 79, 43, .07), transparent 30rem),
+    var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at 12% -5%, rgba(155, 150, 255, .10), transparent 32rem),
+    radial-gradient(circle at 88% 0%, rgba(255, 138, 107, .08), transparent 30rem),
+    var(--bg);
+}
+::selection { background: var(--accent); color: #fff; }
+:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; border-radius: 4px; }
+a { color: var(--accent); }
+button, input { font: inherit; }
+button { color: inherit; }
+svg { display: block; }
+code {
+  font-family: var(--mono);
+  font-size: .82em;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -70px;
+  z-index: 200;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: top .2s;
+}
+.skip-link:focus { top: 12px; }
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 100;
+  pointer-events: none;
+}
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width .1s linear;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .topbar {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(16px);
+  }
+}
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.brand small {
+  display: block;
+  font-family: var(--mono);
+  font-size: .62rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color .2s, transform .2s, background .2s;
+}
+.icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+.icon-btn svg { width: 17px; height: 17px; }
+.icon-sun { display: none; }
+[data-theme="dark"] .icon-sun { display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 52px;
+  align-items: start;
+}
+.sidebar {
+  position: sticky;
+  top: 84px;
+  padding-top: 36px;
+  max-height: calc(100vh - 110px);
+  overflow: auto;
+}
+.toc-label {
+  font-family: var(--mono);
+  font-size: .64rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--muted);
+  margin: 0 0 8px 10px;
+}
+.toc a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .84rem;
+  line-height: 1.35;
+  border-left: 2px solid transparent;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.toc a:hover { background: var(--surface); color: var(--ink); }
+.toc a.active { background: var(--accent-soft); color: var(--accent); border-left-color: var(--accent); }
+.toc-sub { margin: 4px 0 0; }
+.toc-sub a { padding-left: 20px; font-size: .78rem; }
+.toc-divider { height: 1px; background: var(--line); margin: 18px 10px; }
+.toc-note {
+  margin: 18px 10px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: .76rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.toc-note strong { display: block; color: var(--ink); margin-bottom: 4px; font-size: .8rem; }
+main { min-width: 0; padding-top: 36px; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, .65fr);
+  gap: 36px;
+  align-items: end;
+  padding: 28px 0 44px;
+  border-bottom: 1px solid var(--line);
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--muted);
+}
+.hero-kicker .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 0 4px var(--yellow-soft);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 7vw, 6rem);
+  line-height: .88;
+  letter-spacing: -.055em;
+  margin: 18px 0 22px;
+  font-weight: 500;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero-sub {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: .78rem;
+}
+.chip strong { color: var(--ink); font-weight: 650; }
+.hero-art {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  overflow: hidden;
+}
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: .35;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 90%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 90%);
+  pointer-events: none;
+}
+.hero-art > * { position: relative; }
+.art-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.art-label {
+  font-family: var(--mono);
+  font-size: .62rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+.art-num { font-family: var(--mono); font-size: .62rem; color: var(--muted); }
+.plane-stack { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; }
+.plane {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-2);
+  font-size: .78rem;
+}
+.plane .n { font-family: var(--mono); font-size: .62rem; color: var(--muted); }
+.plane .p-name { font-weight: 650; }
+.plane .p-desc {
+  font-family: var(--mono);
+  font-size: .56rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  text-align: right;
+}
+.plane.hot { border-color: var(--accent-2); background: var(--yellow-soft); }
+.plane.hot .p-desc { color: var(--accent-2); }
+.art-caption { margin: 14px 0 0; font-size: .75rem; line-height: 1.45; color: var(--muted); }
+.mobile-toc {
+  display: none;
+  margin: 24px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 0 16px;
+}
+.mobile-toc summary { cursor: pointer; padding: 14px 0; font-weight: 650; font-size: .9rem; }
+.mobile-toc nav { display: grid; gap: 2px; padding-bottom: 14px; }
+.mobile-toc a { color: var(--muted); text-decoration: none; font-size: .86rem; padding: 6px 0; }
+.section { scroll-margin-top: 88px; margin-bottom: 78px; }
+.section-head { margin-bottom: 22px; }
+.section-kicker, .sub-kicker {
+  font-family: var(--mono);
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--accent);
+}
+.section h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.02;
+  letter-spacing: -.04em;
+  margin: 8px 0 12px;
+  font-weight: 500;
+}
+.section-head p { margin: 0; max-width: 72ch; color: var(--muted); line-height: 1.65; }
+.subsection { scroll-margin-top: 88px; margin: 0 0 58px; }
+.subsection h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  margin: 8px 0 8px;
+  font-weight: 500;
+}
+.lead { margin: 0 0 20px; color: var(--muted); max-width: 72ch; line-height: 1.65; }
+.subhead { margin: 28px 0 10px; font-size: 1rem; letter-spacing: -.01em; }
+.mini-note { margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
+.closing-line {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border-left: 3px solid var(--accent-2);
+  background: var(--surface-2);
+  border-radius: 0 10px 10px 0;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.quiz-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.score {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: .78rem;
+  color: var(--muted);
+}
+.score strong { font-size: 1.3rem; color: var(--accent); line-height: 1; }
+.score-total { color: var(--muted); }
+.score-sep { color: var(--line-strong); margin: 0 4px; }
+.score-label { text-transform: uppercase; letter-spacing: .08em; font-size: .62rem; }
+.quiz-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: .8rem;
+  cursor: pointer;
+  transition: border-color .2s, transform .2s, background .2s;
+}
+.btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.quiz-result {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.question-list { display: grid; gap: 14px; }
+.question {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.question.answered { border-color: var(--line-strong); }
+.q-head { display: flex; gap: 14px; align-items: flex-start; }
+.q-number {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: .8rem;
+}
+.question h3 {
+  font-size: 1.02rem;
+  line-height: 1.45;
+  margin: 6px 0 0;
+  font-weight: 650;
+  letter-spacing: -.01em;
+}
+.options { display: grid; gap: 8px; margin: 18px 0 12px; }
+.option {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: .92rem;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, transform .2s;
+}
+.option:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+.option .letter {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 700;
+}
+.option.correct { border-color: var(--green); background: var(--green-soft); }
+.option.correct .letter { background: var(--green); color: #fff; border-color: var(--green); }
+.option.wrong { border-color: var(--red); background: var(--red-soft); }
+.option.wrong .letter { background: var(--red); color: #fff; border-color: var(--red); }
+.option.correct::after { content: "✓"; margin-left: auto; color: var(--green); font-weight: 800; }
+.option.wrong::after { content: "✕"; margin-left: auto; color: var(--red); font-weight: 800; }
+.option:disabled { cursor: default; }
+.q-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: .82rem;
+  font-weight: 650;
+  cursor: pointer;
+  padding: 4px 0;
+  border-bottom: 1px solid currentColor;
+}
+.q-status {
+  font-family: var(--mono);
+  font-size: .66rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.answer {
+  margin-top: 16px;
+  padding: 16px;
+  border-left: 3px solid var(--green);
+  background: var(--green-soft);
+  border-radius: 0 12px 12px 0;
+}
+.answer-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: .82rem; }
+.answer-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--green);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: .75rem;
+}
+.answer p { margin: 0; font-size: .9rem; line-height: 1.55; }
+.note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.55;
+}
+.note p { margin: 0; }
+.note strong { color: var(--ink); }
+.note-mark {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: .78rem;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  margin: 16px 0;
+}
+.table-wrap table { width: 100%; border-collapse: collapse; min-width: 620px; }
+.table-wrap th, .table-wrap td {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  font-size: .88rem;
+  line-height: 1.55;
+}
+.table-wrap th {
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: .64rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+  font-weight: 600;
+}
+.table-wrap tr:last-child td { border-bottom: none; }
+.table-wrap td strong { color: var(--ink); }
+.rewrite-table td:first-child { color: var(--muted); }
+.rewrite-table td:nth-child(2) { color: var(--red); }
+.concept-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0; }
+.concept {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.concept .tag {
+  font-family: var(--mono);
+  font-size: .62rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--accent);
+}
+.concept h4 {
+  margin: 8px 0 6px;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+.concept p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+.concept.wide { grid-column: 1 / -1; }
+.concept.wide p { max-width: 72ch; }
+.callout {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 22px;
+  background: var(--surface);
+  margin: 20px 0;
+}
+.callout-label {
+  font-family: var(--mono);
+  font-size: .64rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.callout h4 { margin: 0 0 6px; font-size: 1rem; }
+.callout p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.callout.example { border-left: 4px solid var(--accent-2); }
+.callout.insight { border-left: 4px solid var(--accent); background: var(--accent-soft); }
+.callout.warning { border-left: 4px solid var(--yellow); background: var(--yellow-soft); }
+.planes { display: grid; gap: 6px; margin: 20px 0; }
+.plane-row {
+  display: grid;
+  grid-template-columns: 34px 130px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+}
+.plane-row .num { font-family: var(--mono); font-size: .68rem; color: var(--muted); padding-top: 2px; }
+.plane-row .name { font-weight: 650; font-size: .9rem; }
+.plane-row .desc { color: var(--muted); font-size: .84rem; line-height: 1.5; }
+.plane-row.hot { border-color: var(--accent-2); background: var(--yellow-soft); }
+.plane-row.hot .name { color: var(--accent-2); }
+.steps { display: grid; gap: 8px; margin: 20px 0; }
+.step {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: .68rem;
+}
+.step h4 { margin: 2px 0 3px; font-size: .92rem; }
+.step p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.55; }
+.severity { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 18px 0; }
+.sev {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  border-top: 4px solid var(--line);
+}
+.sev .num { font-family: var(--mono); font-size: 1.2rem; font-weight: 700; line-height: 1; }
+.sev .label { display: block; margin-top: 6px; font-size: .76rem; color: var(--muted); line-height: 1.35; }
+.sev[data-level="0"] { border-top-color: var(--muted); }
+.sev[data-level="1"] { border-top-color: var(--green); }
+.sev[data-level="2"] { border-top-color: var(--yellow); }
+.sev[data-level="3"] { border-top-color: var(--accent-2); }
+.sev[data-level="4"] { border-top-color: var(--red); }
+.limit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 18px 0; }
+.limit {
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-2);
+  font-size: .85rem;
+  line-height: 1.5;
+}
+.limit strong { display: block; margin-bottom: 3px; color: var(--ink); }
+.interview-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 18px 0; }
+.interview-card {
+  position: relative;
+  padding: 20px 20px 20px 52px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.interview-card .idx {
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  font-family: var(--mono);
+  font-size: .7rem;
+  color: var(--accent);
+}
+.interview-card p { margin: 0; font-size: .9rem; line-height: 1.6; }
+.interview-card::after {
+  content: "“";
+  position: absolute;
+  right: 14px;
+  top: 6px;
+  font-family: var(--serif);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--line-strong);
+  opacity: .6;
+}
+.probes { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+.probe {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: .76rem;
+  color: var(--muted);
+}
+.heart-table tr { --dim: var(--accent); }
+.heart-table tr[data-dim="happiness"] { --dim: var(--dim-happiness); }
+.heart-table tr[data-dim="engagement"] { --dim: var(--dim-engagement); }
+.heart-table tr[data-dim="adoption"] { --dim: var(--dim-adoption); }
+.heart-table tr[data-dim="retention"] { --dim: var(--dim-retention); }
+.heart-table tr[data-dim="task"] { --dim: var(--dim-task); }
+.heart-table td:first-child { border-left: 4px solid var(--dim); }
+.dim-badge { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: .85rem; }
+.dim-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
+.bridge { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 18px 0; }
+.bridge-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.bridge-card h4 { margin: 0 0 6px; font-size: .9rem; }
+.bridge-card p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.6; }
+.review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 18px 0; }
+.review-item {
+  display: flex;
+  gap: 10px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  font-size: .86rem;
+  line-height: 1.5;
+}
+.review-item .check { color: var(--green); font-weight: 800; }
+.review-item:last-child { grid-column: 1 / -1; }
+.simple-box {
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--yellow);
+  border-radius: 14px;
+  background: var(--yellow-soft);
+}
+.simple-box .label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: .64rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--yellow);
+  margin-bottom: 6px;
+}
+.simple-box p { margin: 0; font-size: .9rem; line-height: 1.6; }
+.simple-box strong { color: var(--ink); }
+.study-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+.study-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.study-card .time {
+  font-family: var(--mono);
+  font-size: .64rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--accent);
+}
+.study-card h4 { margin: 6px 0 4px; font-size: .95rem; }
+.study-card p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.55; }
+.study-card a { color: var(--accent); }
+.trap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 18px 0; }
+.trap-card {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.trap-card .wrong { color: var(--red); font-size: .86rem; line-height: 1.5; }
+.trap-card .right { color: var(--green); font-size: .86rem; line-height: 1.5; margin-top: 6px; }
+.trap-card .wrong::before { content: "✕ "; font-weight: 800; }
+.trap-card .right::before { content: "✓ "; font-weight: 800; }
+.glossary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 18px 0; }
+.glossary-item {
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+}
+.glossary-item dt { font-weight: 700; font-size: .9rem; }
+.glossary-item dd { margin: 3px 0 0; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+.cheat-table td:first-child { font-family: var(--mono); font-weight: 700; color: var(--accent); }
+.cheat-table td:nth-child(2) { font-weight: 700; }
+.cheat-table td:nth-child(3) { color: var(--muted); }
+.formula-list { display: grid; gap: 8px; margin: 18px 0; }
+.formula {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-2);
+  font-size: .86rem;
+  line-height: 1.5;
+}
+.formula .k {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: .68rem;
+}
+.footer {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: .78rem;
+}
+.footer a { color: var(--accent); text-decoration: none; }
+[hidden] { display: none !important; }
+.user-area { display: flex; align-items: center; gap: 8px; }
+.user-chip {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: .76rem;
+}
+.user-chip strong { color: var(--ink); }
+.btn.tiny { padding: 6px 9px; font-size: .72rem; }
+.gate-overlay, .panel-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(20, 19, 17, .55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.gate-card, .panel-card {
+  width: min(460px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 26px;
+}
+.panel-card { width: min(720px, 100%); }
+.gate-kicker {
+  font-family: var(--mono);
+  font-size: .64rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--accent);
+}
+.gate-card h2, .panel-card h2 {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  margin: 6px 0 4px;
+  font-weight: 500;
+}
+.gate-card > p, .panel-card > p { margin: 0 0 18px; color: var(--muted); font-size: .86rem; line-height: 1.55; }
+.gate-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-2); margin-bottom: 18px; }
+.gate-tab {
+  flex: 1;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  padding: 9px;
+  font-size: .84rem;
+  font-weight: 650;
+  color: var(--muted);
+  cursor: pointer;
+}
+.gate-tab.active { background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px rgba(0, 0, 0, .06); }
+.field { display: grid; gap: 5px; margin-bottom: 12px; }
+.field label { font-size: .74rem; font-weight: 650; color: var(--muted); }
+.field input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: .92rem;
+}
+.field input:focus { border-color: var(--accent); outline: none; }
+.gate-submit { width: 100%; margin-top: 6px; padding: 12px; }
+.gate-error { min-height: 1.2em; margin: 10px 0 0; color: var(--red); font-size: .78rem; }
+.gate-foot { margin: 14px 0 0 !important; font-size: .74rem !important; }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.panel-head p { margin-bottom: 12px !important; }
+.panel-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 16px; }
+.panel-tab {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  border-radius: 9px;
+  padding: 7px 11px;
+  font-size: .78rem;
+  cursor: pointer;
+}
+.panel-tab.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.code-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  margin-bottom: 12px;
+}
+.code-box strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  letter-spacing: .1em;
+  line-height: 1.2;
+  word-break: break-all;
+}
+.code-box-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.stat { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.stat strong { display: block; font-size: 1.5rem; font-family: var(--mono); color: var(--accent); line-height: 1.1; }
+.stat span { font-size: .76rem; color: var(--muted); }
+.panel-table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.panel-table th, .panel-table td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.panel-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.toggle-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .86rem; }
+.toggle-row input { accent-color: var(--accent); width: 18px; height: 18px; }
+.panel-note {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--yellow-soft);
+  border: 1px solid var(--line);
+  font-size: .76rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: 220px minmax(0, 1fr); gap: 36px; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-art { max-width: 520px; }
+}
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-toc { display: block; }
+  .hero { padding-top: 16px; }
+  .concept-grid, .interview-grid, .limit-grid, .bridge, .review-grid { grid-template-columns: 1fr; }
+  .study-grid, .trap-grid, .glossary-grid { grid-template-columns: 1fr; }
+  .concept.wide, .review-item:last-child { grid-column: auto; }
+  .severity { grid-template-columns: repeat(2, 1fr); }
+  .sev:last-child { grid-column: span 2; }
+  .plane-row { grid-template-columns: 30px 1fr; }
+  .plane-row .desc { grid-column: 2; }
+}
+@media (max-width: 600px) {
+  .topbar-inner { padding: 10px 16px; }
+  .layout { padding: 0 16px 60px; }
+  .hero h1 { font-size: clamp(2.8rem, 14vw, 4.2rem); }
+  .hero-sub { font-size: .98rem; }
+  .question { padding: 18px; }
+  .q-head { gap: 10px; }
+  .q-number { width: 32px; height: 32px; border-radius: 9px; font-size: .7rem; }
+  .question h3 { font-size: .96rem; }
+  .option { padding: 11px 12px; font-size: .88rem; }
+  .quiz-toolbar { padding: 12px; }
+  .severity { grid-template-columns: 1fr 1fr; }
+  .user-chip { max-width: 82px; }
+  .gate-card, .panel-card { padding: 20px; }
+  .footer { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media print {
+  :root, [data-theme="dark"] {
+    --bg: #fff;
+    --bg-2: #fff;
+    --surface: #fff;
+    --surface-2: #fff;
+    --ink: #111;
+    --muted: #444;
+    --line: #bbb;
+    --line-strong: #999;
+    --accent: #222;
+    --accent-2: #222;
+    --accent-soft: #f2f2f2;
+    --green: #1f6b4a;
+    --green-soft: #f0f7f3;
+    --red: #a33;
+    --red-soft: #fbeeee;
+    --yellow: #b8860b;
+    --yellow-soft: #fdf8e8;
+    --shadow: none;
+  }
+  body { background: #fff; color: #111; }
+  .topbar, .sidebar, .progress-track, .skip-link, .theme-toggle, .print-btn,
+  .quiz-toolbar, .q-foot, .mobile-toc, .footer .back-top,
+  .gate-overlay, .panel-overlay, .user-area, .admin-btn { display: none !important; }
+  .layout { display: block; max-width: none; padding: 0; }
+  main { padding: 0; }
+  .hero { display: block; padding: 0 0 24px; border-bottom: 1px solid #bbb; }
+  .hero-art { display: none; }
+  .section { margin-bottom: 36px; }
+  .question { break-inside: avoid; box-shadow: none; }
+  .answer[hidden] { display: block !important; }
+  .option { background: #fff !important; }
+  .option.correct { background: #f0f7f3 !important; }
+  .option.wrong { background: #fbeeee !important; }
+  .table-wrap { overflow: visible; }
+  table { min-width: 0; }
+  a { color: #111; text-decoration: none; }
+  .card, .callout, .question, .step, .limit, .concept, .interview-card, .bridge-card, .review-item,
+  .simple-box, .study-card, .trap-card, .glossary-item, .formula { break-inside: avoid; }
+  @page { margin: 18mm; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="Inicio">
+      <span class="brand-mark">UX</span>
+      <span>Guía integral<small>Para estudiar UX</small></span>
+    </a>
+    <div class="topbar-actions">
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar modo claro u oscuro" title="Cambiar tema">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button class="icon-btn print-btn" id="print-btn" type="button" aria-label="Imprimir o guardar como PDF" title="Imprimir / PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+      </button>
+      <button class="icon-btn admin-btn" id="admin-btn" type="button" aria-label="Abrir panel del profe" title="Panel del profe" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      </button>
+      <div class="user-area" id="user-area" hidden>
+        <span class="user-chip" id="user-chip"></span>
+        <button class="btn tiny" id="logout-btn" type="button">Salir</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+<div class="layout" id="top">
+  <aside class="sidebar" aria-label="Índice de la guía">
+    <nav class="toc">
+      <p class="toc-label">Contenido</p>
+      <a href="#como-estudiar">Antes de arrancar</a>
+      <a href="#parte-a">Parte A · Multiple choice</a>
+      <a href="#trampas">Trampas del examen</a>
+      <a href="#parte-b">Parte B · Desarrollo</a>
+      <div class="toc-sub">
+        <a href="#p11">11 · UX, UI y usabilidad</a>
+        <a href="#p12">12 · Evaluación heurística</a>
+        <a href="#p13">13 · Modelos y errores</a>
+        <a href="#p14">14 · Entrevistas</a>
+        <a href="#p15">15 · Plan HEART</a>
+      </div>
+      <div class="toc-divider"></div>
+      <a href="#diccionario">Diccionario mínimo</a>
+      <a href="#chuleta">Chuleta del examen</a>
+      <a href="#repaso">Repaso · Ideas clave</a>
+    </nav>
+    <div class="toc-note">
+      <strong>Plan rápido</strong>
+      Leé los “En simple”, hacé el quiz y cerrá con la chuleta. Si te queda poco tiempo, andá directo a las trampas.
+    </div>
+  </aside>
+  <main id="contenido">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="hero-kicker"><span class="dot"></span> Hecho para estudiar · UX</div>
+        <h1 id="hero-title">Guía integral<br><em>de UX</em></h1>
+        <p class="hero-sub">Todo lo que necesitás para el examen, explicado fácil y sin vueltas. Hacé el quiz, mirá las trampas y repasá con la chuleta.</p>
+        <div class="hero-meta">
+          <span class="chip"><strong>10</strong> multiple choice</span>
+          <span class="chip"><strong>5</strong> consignas de desarrollo</span>
+          <span class="chip">Explicado <strong>en simple</strong></span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Los cinco planos de Garrett">
+        <div class="art-head">
+          <span class="art-label">Los 5 planos de Garrett</span>
+          <span class="art-num">01—05</span>
+        </div>
+        <div class="plane-stack">
+          <div class="plane"><span class="n">5</span><span class="p-name">Superficie</span><span class="p-desc">UI</span></div>
+          <div class="plane hot"><span class="n">4</span><span class="p-name">Esqueleto</span><span class="p-desc">navegación</span></div>
+          <div class="plane hot"><span class="n">3</span><span class="p-name">Estructura</span><span class="p-desc">flujo</span></div>
+          <div class="plane"><span class="n">2</span><span class="p-name">Alcance</span><span class="p-desc">funciones</span></div>
+          <div class="plane"><span class="n">1</span><span class="p-name">Estrategia</span><span class="p-desc">objetivos</span></div>
+        </div>
+        <p class="art-caption">Si la UI se ve bien pero no podés completar la compra, el problema está más abajo: en el flujo.</p>
+      </div>
+    </section>
+    <details class="mobile-toc">
+      <summary>Índice de la guía</summary>
+      <nav>
+        <a href="#como-estudiar">Antes de arrancar</a>
+        <a href="#parte-a">Parte A · Multiple choice</a>
+        <a href="#trampas">Trampas del examen</a>
+        <a href="#parte-b">Parte B · Desarrollo</a>
+        <a href="#p11">11 · UX, UI y usabilidad</a>
+        <a href="#p12">12 · Evaluación heurística</a>
+        <a href="#p13">13 · Modelos y errores</a>
+        <a href="#p14">14 · Entrevistas</a>
+        <a href="#p15">15 · Plan HEART</a>
+        <a href="#diccionario">Diccionario mínimo</a>
+        <a href="#chuleta">Chuleta del examen</a>
+        <a href="#repaso">Repaso · Ideas clave</a>
+      </nav>
+    </details>
+    <section class="section" id="como-estudiar">
+      <div class="section-head">
+        <div class="section-kicker">Empezá por acá</div>
+        <h2>¿Cómo estudiar esta guía?</h2>
+        <p>No hace falta leer todo de una. Elegí cuánto tiempo tenés y seguí el plan. La idea no es memorizar: es entender por qué cada respuesta es la correcta.</p>
+      </div>
+      <div class="study-grid">
+        <div class="study-card">
+          <span class="time">5 minutos · modo apuro</span>
+          <h4>Lo mínimo para zafar</h4>
+          <p>Leé la <a href="#chuleta">chuleta</a> y mirá las <a href="#trampas">trampas del examen</a>. Con eso ya tenés lo que más se repite.</p>
+        </div>
+        <div class="study-card">
+          <span class="time">20 minutos · modo repaso</span>
+          <h4>Quiz + explicaciones</h4>
+          <p>Hacé el <a href="#parte-a">multiple choice</a>, revisá las que fallaste y leé los recuadros “En simple” de cada tema.</p>
+        </div>
+        <div class="study-card">
+          <span class="time">1 hora · modo completo</span>
+          <h4>Entender todo</h4>
+          <p>Leé la <a href="#parte-b">Parte B</a> con ejemplos, subrayá las fórmulas y cerrá con el <a href="#repaso">repaso de 60 segundos</a>.</p>
+        </div>
+      </div>
+      <div class="simple-box">
+        <div class="label">En simple</div>
+        <p>Si tenés el examen mañana: no intentes aprenderte la guía entera. Empezá por las <strong>trampas</strong>, seguí por la <strong>chuleta</strong> y hacé el quiz una vez. Con eso cubrís lo esencial.</p>
+      </div>
+    </section>
+    <section class="section" id="parte-a">
+      <div class="section-head">
+        <div class="section-kicker">Parte A</div>
+        <h2>Multiple choice</h2>
+        <p>Elegí una opción. Si acertás, genial; si no, la página te explica por qué. También podés revelar la respuesta sin contestar.</p>
+      </div>
+      <div class="simple-box">
+        <div class="label">En simple</div>
+        <p>No busques la opción “más linda”: buscá la que mejor explica el concepto. Si dudás, descartá las que exageran con palabras como <strong>“siempre”</strong>, <strong>“nunca”</strong> o <strong>“solo”</strong>.</p>
+      </div>
+      <div class="quiz-toolbar">
+        <div class="score" aria-live="polite">
+          <span class="score-label">Aciertos</span>
+          <strong id="score">0</strong><span class="score-total">/10</span>
+          <span class="score-sep">·</span>
+          <span class="score-label">Respondidas</span>
+          <span id="answered">0</span><span class="score-total">/10</span>
+        </div>
+        <div class="quiz-actions">
+          <button class="btn" id="reveal-all" type="button">Mostrar todas</button>
+          <button class="btn primary" id="reset-quiz" type="button">Reiniciar</button>
+        </div>
+      </div>
+      <div class="quiz-result" id="quiz-result" hidden></div>
+      <div class="question-list">
+        <article class="question" data-answer="b">
+          <div class="q-head">
+            <span class="q-number">01</span>
+            <h3>Un sitio tiene un diseño visual impecable, pero los usuarios no logran completar la compra. ¿Qué afirmación es correcta?</h3>
+          </div>
+          <div class="options" role="group" aria-label="Opciones de la pregunta 1">
+            <button class="option" type="button" data-value="a"><span class="letter">a</span><span>Es un problema de UI, no de UX.</span></button>
+            <button class="option" type="button" data-value="b"><span class="letter">b</span><span>Es un problema de UX, porque la UI es solo una parte de la experiencia.</span></button>
+            <button class="option" type="button" data-value="c"><span class="letter">c</span><span>UX y UI son sinónimos, así que el problema es ambos.</span></button>
+            <button class="option" type="button" data-value="d"><span class="letter">d</span><span>Se resuelve ajustando colores y tipografía.</span></button>
+          </div>
+          <div class="q-foot">
+            <button class="link-btn reveal" type="button">Ver respuesta</button>
+            <span class="q-status" aria-live="polite"></span>
+          </div>
+          <div class="answer" hidden>
+            <div class="answer-head"><span class="answer-badge">b</span><strong>Respuesta correcta</strong></div>
+            <p>La UX es la experiencia total; la UI es una de sus capas. Una interfaz visualmente impecable no garantiza que la persona pueda completar el objetivo. El problema es de experiencia, no de estética.</p>
+          </div>
+        </article>
+        <article class="question" data-answer="b">
+          <div class="q-head">
+            <span class="q-number">02</span>
+            <h3>Sobre la regla de «7±2» de Miller, ¿qué conclusión de diseño es correcta?</h3>
+          </div>
+          <div class="options" role="group" aria-label="Opciones de la pregunta 2">
+            <button class="option" type="button" data-value="a"><span class="letter">a</span><span>Ningún menú debe tener más de 7 ítems.</span></button>
+            <button class="option" type="button" data-value="b"><span class="letter">b</span><span>Describe un límite de memoria de trabajo (Cowan sugiere unos 4 chunks) y no es una regla para el largo de menús.</span></button>
+            <button class="option" type="button" data-value="c"><span class="letter">c</span><span>Toda lista debe tener entre 5 y 9 ítems.</span></button>
+            <button class="option" type="button" data-value="d"><span class="letter">d</span><span>Solo aplica a interfaces móviles.</span></button>
+          </div>
+          <div class="q-foot">
+            <button class="link-btn reveal" type="button">Ver respuesta</button>
+            <span class="q-status" aria-live="polite"></span>
+          </div>
+          <div class="answer" hidden>
+            <div class="answer-head"><span class="answer-badge">b</span><strong>Respuesta correcta</strong></div>
+            <p>Miller habló de 7±2 en memoria de trabajo; Cowan propuso alrededor de 4 chunks. No es una regla sobre cuántos ítems debe tener un menú. Usar 7±2 para justificar menús es un error frecuente.</p>
+          </div>
+        </article>
+        <article class="question" data-answer="b">
+          <div class="q-head">
+            <span class="q-number">03</span>
+            <h3>Un botón tiene la función disponible, pero no parece pulsable y nadie lo toca. ¿Qué falla principalmente?</h3>
+          </div>
+          <div class="options" role="group" aria-label="Opciones de la pregunta 3">
+            <button class="option" type="button" data-value="a"><span class="letter">a</span><span>La affordance.</span></button>
+            <button class="option" type="button" data-value="b"><span class="letter">b</span><span>El signifier.</span></button>
+            <button class="option" type="button" data-value="c"><span class="letter">c</span><span>El mapeo.</span></button>
+            <button class="option" type="button" data-value="d"><span class="letter">d</span><span>El golfo de evaluación.</span></button>
+          </div>
+          <div class="q-foot">
+            <button class="link-btn reveal" type="button">Ver respuesta</button>
+            <span class="q-status" aria-live="polite"></span>
+          </div>
+          <div class="answer" hidden>
+            <div class="answer-head"><span class="answer-badge">b</span><strong>Respuesta correcta</strong></div>
+            <p>La acción está disponible (hay affordance), pero falta la señal perceptible que comunica que se puede pulsar: el signifier. En digital, los signifiers importan más que las affordances.</p>
+          </div>
+        </article>
+        <article class="question" data-answer="b">
+          <div class="q-head">
+            <span class="q-number">04</span>
+            <h3>Un mensaje que dice «Error 0x80070005» viola principalmente:</h3>
+          </div>
+          <div class="options" role="group" aria-label="Opciones de la pregunta 4">
+            <button class="option" type="button" data-value="a"><span class="letter">a</span><span>Solo la consistencia y estándares.</span></button>
+            <button class="option" type="button" data-value="b"><span class="letter">b</span><span>Coincidencia con el mundo real y ayuda para diagnosticar errores.</span></button>
+            <button class="option" type="button" data-value="c"><span class="letter">c</span><span>Solo ayuda y documentación.</span></button>
+            <button class="option" type="button" data-value="d"><span class="letter">d</span><span>Flexibilidad y eficiencia de uso.</span></button>
+          </div>
+          <div class="q-foot">
+            <button class="link-btn reveal" type="button">Ver respuesta</button>
+            <span class="q-status" aria-live="polite"></span>
+          </div>
+          <div class="answer" hidden>
+            <div class="answer-head"><span class="answer-badge">b</span><strong>Respuesta correcta</strong></div>
+            <p>«Error 0x80070005» viola principalmente la coincidencia con el mundo real (H2) y la ayuda para reconocer, diagnosticar y recuperarse de errores (H9). Un mensaje debe explicar qué pasó, por qué y cómo resolverlo.</p>
+          </div>
+        </article>
+        <article class="question" data-answer="b">
+          <div class="q-head">
+            <span class="q-number">05</span>
+            <h3>Un test de usabilidad con 5 participantes permite:</h3>
+          </div>
+          <div class="options" role="group" aria-label="Opciones de la pregunta 5">
+            <button class="option" type="button" data-value="a"><span class="letter">a</span><span>Estimar con precisión la tasa de éxito de toda la población.</span></button>
+            <button class="option" type="button" data-value="b"><span class="letter">b</span><span>Detectar la mayoría de los problemas de un segmento en una ronda iterativa.</span></button>
+            <button class="option" type="button" data-value="c"><span class="letter">c</span><span>Comparar el desempeño de tres segmentos distintos.</span></button>
+            <button class="option" type="button" data-value="d"><span class="letter">d</span><span>Reemplazar un test A/B.</span></button>
+          </div>
+          <div class="q-foot">
+            <button class="link-btn reveal" type="button">Ver respuesta</button>
+            <span class="q-status" aria-live="polite"></span>
+          </div>
+          <div class="answer" hidden>
+            <div class="answer-head"><span class="answer-badge">b</span><strong>Respuesta correcta</strong></div>
+            <p>Con 5 participantes se detecta aproximadamente el 85% de los problemas de un mismo segmento en una ronda iterativa. No sirve para estimar la tasa de éxito poblacional ni para comparar segmentos.</p>
+          </div>
+        </article>
+        <article class="question" data-answer="b">
+          <div class="q-head">
+            <span class="q-number">06</span>
+            <h3>Sobre severidad y prioridad de un hallazgo:</h3>
+          </div>
+          <div class="options" role="group" aria-label="Opciones de la pregunta 6">
+            <button class="option" type="button" data-value="a"><span class="letter">a</span><span>Son lo mismo y siempre coinciden.</span></button>
+            <button class="option" type="button" data-value="b"><span class="letter">b</span><span>La prioridad suma esfuerzo de corrección y objetivos del negocio a la severidad.</span></button>
+            <button class="option" type="button" data-value="c"><span class="letter">c</span><span>La severidad se mide con el SUS.</span></button>
+            <button class="option" type="button" data-value="d"><span class="letter">d</span><span>La prioridad es solo la frecuencia del problema.</span></button>
+          </div>
+          <div class="q-foot">
+            <button class="link-btn reveal" type="button">Ver respuesta</button>
+            <span class="q-status" aria-live="polite"></span>
+          </div>
+          <div class="answer" hidden>
+            <div class="answer-head"><span class="answer-badge">b</span><strong>Respuesta correcta</strong></div>
+            <p>La severidad mide frecuencia, impacto y persistencia. La prioridad agrega el esfuerzo de corrección y los objetivos del negocio. No son lo mismo.</p>
+          </div>
+        </article>
+        <article class="question" data-answer="b">
+          <div class="q-head">
+            <span class="q-number">07</span>
+            <h3>Un participante responde 5 en todos los ítems impares del SUS y 1 en todos los pares. ¿Qué puntaje obtiene?</h3>
+          </div>
+          <div class="options" role="group" aria-label="Opciones de la pregunta 7">
+            <button class="option" type="button" data-value="a"><span class="letter">a</span><span>50</span></button>
+            <button class="option" type="button" data-value="b"><span class="letter">b</span><span>100</span></button>
+            <button class="option" type="button" data-value="c"><span class="letter">c</span><span>68</span></button>
+            <button class="option" type="button" data-value="d"><span class="letter">d</span><span>40</span></button>
+          </div>
+          <div class="q-foot">
+            <button class="link-btn reveal" type="button">Ver respuesta</button>
+            <span class="q-status" aria-live="polite"></span>
+          </div>
+          <div class="answer" hidden>
+            <div class="answer-head"><span class="answer-badge">b</span><strong>Respuesta correcta</strong></div>
+            <p>Impares: 5 − 1 = 4 cada uno → 20. Pares: 5 − 1 = 4 cada uno → 20. Total 40 × 2,5 = 100.</p>
+          </div>
+        </article>
+        <article class="question" data-answer="b">
+          <div class="q-head">
+            <span class="q-number">08</span>
+            <h3>El contraste mínimo WCAG AA para texto normal es:</h3>
+          </div>
+          <div class="options" role="group" aria-label="Opciones de la pregunta 8">
+            <button class="option" type="button" data-value="a"><span class="letter">a</span><span>3:1</span></button>
+            <button class="option" type="button" data-value="b"><span class="letter">b</span><span>4,5:1</span></button>
+            <button class="option" type="button" data-value="c"><span class="letter">c</span><span>7:1</span></button>
+            <button class="option" type="button" data-value="d"><span class="letter">d</span><span>2:1</span></button>
+          </div>
+          <div class="q-foot">
+            <button class="link-btn reveal" type="button">Ver respuesta</button>
+            <span class="q-status" aria-live="polite"></span>
+          </div>
+          <div class="answer" hidden>
+            <div class="answer-head"><span class="answer-badge">b</span><strong>Respuesta correcta</strong></div>
+            <p>WCAG AA exige 4,5:1 para texto normal; 3:1 para texto grande y componentes de interfaz.</p>
+          </div>
+        </article>
+        <article class="question" data-answer="b">
+          <div class="q-head">
+            <span class="q-number">09</span>
+            <h3>La primera regla de ARIA indica:</h3>
+          </div>
+          <div class="options" role="group" aria-label="Opciones de la pregunta 9">
+            <button class="option" type="button" data-value="a"><span class="letter">a</span><span>Usar ARIA en todos los componentes.</span></button>
+            <button class="option" type="button" data-value="b"><span class="letter">b</span><span>Si un elemento HTML nativo resuelve el problema, usarlo en vez de ARIA.</span></button>
+            <button class="option" type="button" data-value="c"><span class="letter">c</span><span>Agregar aria-label a cada elemento.</span></button>
+            <button class="option" type="button" data-value="d"><span class="letter">d</span><span>Usar roles solo en móvil.</span></button>
+          </div>
+          <div class="q-foot">
+            <button class="link-btn reveal" type="button">Ver respuesta</button>
+            <span class="q-status" aria-live="polite"></span>
+          </div>
+          <div class="answer" hidden>
+            <div class="answer-head"><span class="answer-badge">b</span><strong>Respuesta correcta</strong></div>
+            <p>Primera regla de ARIA: si un elemento HTML nativo resuelve el problema, usalo en vez de ARIA. ARIA no debe usarse para tapar HTML mal construido.</p>
+          </div>
+        </article>
+        <article class="question" data-answer="b">
+          <div class="q-head">
+            <span class="q-number">10</span>
+            <h3>Sobre la ley de Hick-Hyman, ¿cuál afirmación es correcta?</h3>
+          </div>
+          <div class="options" role="group" aria-label="Opciones de la pregunta 10">
+            <button class="option" type="button" data-value="a"><span class="letter">a</span><span>El tiempo de decisión crece linealmente con las opciones.</span></button>
+            <button class="option" type="button" data-value="b"><span class="letter">b</span><span>Crece de forma logarítmica con opciones equiprobables y no conocidas, y no justifica la regla de «máximo 3 clics».</span></button>
+            <button class="option" type="button" data-value="c"><span class="letter">c</span><span>Dice que un menú nunca debe superar 7 opciones.</span></button>
+            <button class="option" type="button" data-value="d"><span class="letter">d</span><span>Se cumple igual en listas ordenadas que la persona ya conoce.</span></button>
+          </div>
+          <div class="q-foot">
+            <button class="link-btn reveal" type="button">Ver respuesta</button>
+            <span class="q-status" aria-live="polite"></span>
+          </div>
+          <div class="answer" hidden>
+            <div class="answer-head"><span class="answer-badge">b</span><strong>Respuesta correcta</strong></div>
+            <p>Hick-Hyman: T = b·log₂(n+1) con opciones equiprobables y no conocidas. No justifica la regla de «máximo 3 clics»; en listas ordenadas y conocidas la búsqueda no es secuencial.</p>
+          </div>
+        </article>
+      </div>
+      <div class="note">
+        <span class="note-mark" aria-hidden="true">i</span>
+        <p><strong>Dato del banco:</strong> en este material todas las respuestas correctas son <strong>b</strong>. La página prioriza el fundamento, no la letra; si rendís con opciones mezcladas, lo que importa es el concepto.</p>
+      </div>
+    </section>
+    <section class="section" id="trampas">
+      <div class="section-head">
+        <div class="section-kicker">Ojo con esto</div>
+        <h2>Las trampas del examen</h2>
+        <p>Estas son las confusiones que más aparecen. Si las tenés claras, el multiple choice se hace solo.</p>
+      </div>
+      <div class="trap-grid">
+        <div class="trap-card">
+          <p class="wrong">“UX y UI son lo mismo.”</p>
+          <p class="right">UX es toda la experiencia; UI es solo la capa visual. Una UI linda no arregla un flujo roto.</p>
+        </div>
+        <div class="trap-card">
+          <p class="wrong">“Un menú no puede tener más de 7 ítems: lo dice Miller.”</p>
+          <p class="right">7±2 es un límite de memoria de trabajo, no una regla de menús. Cowan habla de unos 4 chunks.</p>
+        </div>
+        <div class="trap-card">
+          <p class="wrong">“Si el botón existe, ya se entiende que se puede tocar.”</p>
+          <p class="right">La affordance permite la acción; el signifier es la señal visible que avisa que se puede hacer.</p>
+        </div>
+        <div class="trap-card">
+          <p class="wrong">“Con 5 usuarios ya sé el porcentaje exacto de toda la población.”</p>
+          <p class="right">Con 5 usuarios detectás la mayoría de los problemas de un segmento en una ronda. No es una muestra representativa.</p>
+        </div>
+        <div class="trap-card">
+          <p class="wrong">“Lo más severo siempre se arregla primero.”</p>
+          <p class="right">La prioridad también mira el esfuerzo de corrección y los objetivos del negocio.</p>
+        </div>
+        <div class="trap-card">
+          <p class="wrong">“Un error con código técnico es más preciso y por eso está bien.”</p>
+          <p class="right">Violá el mundo real y la ayuda con errores. Hay que explicar qué pasó, por qué y cómo seguir.</p>
+        </div>
+        <div class="trap-card">
+          <p class="wrong">“Cuantos más aria-label, mejor.”</p>
+          <p class="right">Primero usá HTML nativo. ARIA es el último recurso, no un adorno.</p>
+        </div>
+        <div class="trap-card">
+          <p class="wrong">“Hick-Hyman dice que más opciones siempre tardan más, proporcionalmente.”</p>
+          <p class="right">Crece de forma logarítmica con opciones nuevas y parecidas. No justifica la regla de “máximo 3 clics”.</p>
+        </div>
+        <div class="trap-card">
+          <p class="wrong">“Con 3:1 de contraste alcanza para cualquier texto.”</p>
+          <p class="right">4,5:1 para texto normal; 3:1 para texto grande y componentes de interfaz.</p>
+        </div>
+        <div class="trap-card">
+          <p class="wrong">“En turnos online, engagement es cuánto tiempo pasa la persona en la app.”</p>
+          <p class="right">En un servicio transaccional, engagement es usar recordatorios, confirmar o reprogramar. Más tiempo no siempre es mejor.</p>
+        </div>
+        <div class="trap-card">
+          <p class="wrong">“La evaluación heurística es lo mismo que un test con usuarios.”</p>
+          <p class="right">Es una inspección de expertos con una lista de buenas prácticas. No mide conducta real.</p>
+        </div>
+        <div class="trap-card">
+          <p class="wrong">“Para saber si alguien usaría la app, preguntale ‘¿la usarías?’.”</p>
+          <p class="right">Preguntá por la última vez que hizo algo real. La conducta pasada es más confiable que la intención.</p>
+        </div>
+      </div>
+      <div class="callout warning">
+        <div class="callout-label">Antes de entregar</div>
+        <p>Releé la consigna y fijate qué te están pidiendo: ¿definir, comparar, aplicar a un caso o justificar? Responder de más también resta.</p>
+      </div>
+    </section>
+    <section class="section" id="parte-b">
+      <div class="section-head">
+        <div class="section-kicker">Parte B</div>
+        <h2>Para desarrollar y explicar</h2>
+        <p>Cinco consignas explicadas con ejemplos y palabras simples, para que puedas defenderlas en el examen.</p>
+      </div>
+      <article class="subsection" id="p11">
+        <div class="sub-kicker">11 · Fundamentos</div>
+        <h3>UX, UI y usabilidad</h3>
+        <div class="simple-box">
+          <div class="label">En simple</div>
+          <p><strong>UX</strong> es todo lo que vive la persona cuando usa el producto: antes, durante y después. <strong>UI</strong> es solo lo que se ve y se toca. <strong>Usabilidad</strong> es qué tan fácil resulta lograr el objetivo. Si la pantalla es hermosa pero no podés comprar, el problema es de UX.</p>
+        </div>
+        <p class="lead">Tres conceptos que se confunden todo el tiempo. La diferencia está en el alcance: la UX es el paraguas; la UI es una capa; la usabilidad es un componente.</p>
+        <div class="concept-grid">
+          <div class="concept">
+            <span class="tag">UX</span>
+            <h4>Experiencia de usuario</h4>
+            <p>El conjunto de percepciones, emociones y respuestas de una persona antes, durante y después de usar un producto, sistema o servicio. Incluye la UI, la usabilidad, el contenido, el soporte, el servicio y el contexto.</p>
+          </div>
+          <div class="concept">
+            <span class="tag">UI</span>
+            <h4>Interfaz de usuario</h4>
+            <p>La capa visual e interactiva concreta: botones, tipografía, color, layout, iconografía. Es una parte de la UX, no su sinónimo.</p>
+          </div>
+          <div class="concept wide">
+            <span class="tag">Usabilidad</span>
+            <h4>Eficacia, eficiencia y satisfacción</h4>
+            <p>Qué tan fácil, eficiente y satisfactorio es usar algo para cumplir un objetivo en un contexto específico (ISO 9241-11). Es un componente de la UX.</p>
+          </div>
+        </div>
+        <div class="callout example">
+          <div class="callout-label">Ejemplo real y cotidiano</div>
+          <h4>Una aerolínea low-cost con una home impecable</h4>
+          <p>La home y el buscador tienen fotos grandes, tipografía cuidada y animaciones suaves: la <strong>superficie</strong> es impecable. Pero al comprar, el equipaje y los cargos aparecen recién al final, el botón «continuar» queda fuera de pantalla en móvil y, si el pago falla, se pierde la selección. Los usuarios abandonan.</p>
+        </div>
+        <p class="mini-note">Garrett propone construir de abajo hacia arriba: estrategia → alcance → estructura → esqueleto → superficie.</p>
+        <div class="planes">
+          <div class="plane-row"><span class="num">1</span><span class="name">Estrategia</span><span class="desc">Objetivos del producto y necesidades del usuario. ¿Para qué existe y para quién?</span></div>
+          <div class="plane-row"><span class="num">2</span><span class="name">Alcance</span><span class="desc">Especificaciones funcionales y requerimientos de contenido. ¿Qué incluye y qué no?</span></div>
+          <div class="plane-row hot"><span class="num">3</span><span class="name">Estructura</span><span class="desc">Arquitectura de información y diseño de interacción. Acá suele estar el error: el flujo de compra.</span></div>
+          <div class="plane-row hot"><span class="num">4</span><span class="name">Esqueleto</span><span class="desc">Wireframes, navegación, ubicación de controles. Acá se manifiesta: el botón fuera de pantalla.</span></div>
+          <div class="plane-row"><span class="num">5</span><span class="name">Superficie</span><span class="desc">Diseño visual y sensorial. ¿Cómo se ve y se siente? Es la capa que estaba bien.</span></div>
+        </div>
+        <div class="callout insight">
+          <div class="callout-label">Diagnóstico</div>
+          <p>El error principal no está en la superficie: está en la <strong>estructura</strong> (flujo de compra) y se manifiesta en el <strong>esqueleto</strong> (navegación y ubicación de controles). Si no existe «comprar como invitado», también hay un problema de <strong>alcance</strong>. Ajustar colores y tipografía no resuelve nada.</p>
+        </div>
+      </article>
+      <article class="subsection" id="p12">
+        <div class="sub-kicker">12 · Método</div>
+        <h3>Evaluación heurística, paso a paso</h3>
+        <div class="simple-box">
+          <div class="label">En simple</div>
+          <p>La evaluación heurística es revisar la pantalla con una lista de buenas prácticas, como un checklist. No la hace un usuario común: la hacen de 3 a 5 expertos. Después se anota qué falló, qué tan grave es y qué conviene arreglar primero.</p>
+        </div>
+        <p class="lead">Es un método de inspección: evaluadores expertos revisan la interfaz contra heurísticas. No es un test con usuarios ni una ley rígida.</p>
+        <div class="steps">
+          <div class="step"><span class="step-num">01</span><div><h4>Definí el alcance</h4><p>Qué flujos, pantallas y tareas se evalúan; qué perfiles de usuario y qué contexto.</p></div></div>
+          <div class="step"><span class="step-num">02</span><div><h4>Elegí las heurísticas</h4><p>Por defecto, las 10 de Nielsen. Se pueden complementar con Shneiderman, Norman, WCAG y guías de plataforma.</p></div></div>
+          <div class="step"><span class="step-num">03</span><div><h4>Reclutá 3 a 5 evaluadores</h4><p>Independientes y con perfiles complementarios. Un solo evaluador detecta una fracción baja de problemas; varios detectan la mayoría.</p></div></div>
+          <div class="step"><span class="step-num">04</span><div><h4>Evaluación individual</h4><p>Dos pasadas: una visión general y una de detalle. Anotá ubicación, evidencia, heurística violada, frecuencia, impacto y persistencia.</p></div></div>
+          <div class="step"><span class="step-num">05</span><div><h4>Consolidá</h4><p>Unificá hallazgos, eliminá duplicados, discutí discrepancias y conservá la evidencia. Comparar problemas compartidos y únicos muestra el efecto del evaluador.</p></div></div>
+          <div class="step"><span class="step-num">06</span><div><h4>Asigná severidad</h4><p>Escala 0 a 4, ponderada por frecuencia, impacto y persistencia.</p></div></div>
+          <div class="step"><span class="step-num">07</span><div><h4>Distinguí prioridad</h4><p>La prioridad suma el esfuerzo de corrección y los objetivos del negocio a la severidad.</p></div></div>
+          <div class="step"><span class="step-num">08</span><div><h4>Informá</h4><p>Resumen ejecutivo, metodología, hallazgos por severidad, aspectos positivos, recomendaciones y próximos pasos.</p></div></div>
+          <div class="step"><span class="step-num">09</span><div><h4>Validá y complementá</h4><p>Priorizá con una matriz impacto/esfuerzo y después testeá con usuarios reales.</p></div></div>
+        </div>
+        <div class="callout">
+          <div class="callout-label">Las 10 de Nielsen</div>
+          <p>Visibilidad del estado, coincidencia con el mundo real, control y libertad, consistencia y estándares, prevención de errores, reconocimiento antes que recuerdo, flexibilidad y eficiencia, estética y minimalismo, ayuda con errores, ayuda y documentación.</p>
+        </div>
+        <h4 class="subhead">Severidad: escala 0 a 4</h4>
+        <div class="severity">
+          <div class="sev" data-level="0"><span class="num">0</span><span class="label">No es un problema</span></div>
+          <div class="sev" data-level="1"><span class="num">1</span><span class="label">Cosmético</span></div>
+          <div class="sev" data-level="2"><span class="num">2</span><span class="label">Menor</span></div>
+          <div class="sev" data-level="3"><span class="num">3</span><span class="label">Mayor · prioridad alta</span></div>
+          <div class="sev" data-level="4"><span class="num">4</span><span class="label">Catastrófico · antes de lanzar</span></div>
+        </div>
+        <h4 class="subhead">Límites del método</h4>
+        <div class="limit-grid">
+          <div class="limit"><strong>Depende del evaluador</strong>La calidad del hallazgo está atada a su experiencia y criterio.</div>
+          <div class="limit"><strong>Falsos positivos</strong>Puede marcar como problema algo que en contexto no lo es, o quedarse en hallazgos vagos.</div>
+          <div class="limit"><strong>Efecto del evaluador</strong>Distintos evaluadores detectan problemas distintos y poco superpuestos.</div>
+          <div class="limit"><strong>No reemplaza usuarios</strong>No mide conducta, satisfacción ni tasa de éxito real.</div>
+          <div class="limit"><strong>Puede perder contexto</strong>Problemas que solo aparecen en el uso real o con tecnologías de asistencia.</div>
+          <div class="limit"><strong>Accesibilidad aparte</strong>Requiere auditoría específica: WCAG, teclado y lector de pantalla.</div>
+        </div>
+      </article>
+      <article class="subsection" id="p13">
+        <div class="sub-kicker">13 · Psicología aplicada</div>
+        <h3>Modelo mental vs. modelo conceptual. Slip vs. mistake.</h3>
+        <div class="simple-box">
+          <div class="label">En simple</div>
+          <p>El <strong>modelo mental</strong> es lo que el usuario cree que va a pasar. El <strong>modelo conceptual</strong> es lo que el diseñador quiso decir. Si no coinciden, aparece la confusión. <strong>Slip:</strong> querías hacer algo bien y te equivocaste de botón. <strong>Mistake:</strong> creíste que había que hacer otra cosa.</p>
+        </div>
+        <p class="lead">Los dos pares explican desajustes distintos. El primero es de representación; el segundo, de intención y ejecución.</p>
+        <div class="concept-grid">
+          <div class="concept">
+            <span class="tag">Modelo mental</span>
+            <h4>La idea del usuario</h4>
+            <p>Cómo la persona cree que funciona algo. Se forma con experiencias previas, expectativas, convenciones y contexto. Puede ser incompleto o erróneo.</p>
+          </div>
+          <div class="concept">
+            <span class="tag">Modelo conceptual</span>
+            <h4>La historia del diseñador</h4>
+            <p>Cómo el diseñador presenta el sistema: metáforas, estructura, etiquetas, comportamiento y relaciones. La buena UX alinea ambos.</p>
+          </div>
+        </div>
+        <div class="callout warning">
+          <div class="callout-label">Desajuste</div>
+          <p>Cuando el modelo mental no coincide con el conceptual aparecen confusión y errores. Ejemplo: la persona cree que cerrar la app equivale a guardar, pero el sistema no guardó. Prevención: investigar, usar metáforas y convenciones familiares, hacer visible el estado, dar feedback, explicar el modelo en el onboarding y validar con usuarios.</p>
+        </div>
+        <h4 class="subhead">Slip vs. mistake</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>Slip (deslice)</th><th>Mistake (equivocación)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Qué pasa</strong></td><td>La intención era correcta, pero falló la ejecución.</td><td>La intención era errónea: la persona eligió el plan equivocado.</td></tr>
+              <tr><td><strong>Causa</strong></td><td>Distracción, hábito, controles parecidos, targets pequeños, tipeo.</td><td>Modelo mental equivocado, información incompleta o conceptualización errónea.</td></tr>
+              <tr><td><strong>Ejemplo</strong></td><td>Querés escribir «15/12» y escribís «15/21»; querés editar y tocás «eliminar».</td><td>Creés que para guardar hay que ir a «Archivo &gt; Guardar», pero el sistema guarda automáticamente.</td></tr>
+              <tr><td><strong>Prevención</strong></td><td>Restricciones, confirmaciones en acciones destructivas, deshacer, formatos tolerantes, targets grandes y separados.</td><td>Mejor modelo conceptual: información clara, ejemplos, onboarding, feedback, divulgación progresiva y pruebas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="closing-line">La clave: <strong>se diseñan distinto</strong>. A los slips se los contiene con restricciones y confirmaciones; a los mistakes se los previene alineando el modelo conceptual con el mental.</p>
+      </article>
+      <article class="subsection" id="p14">
+        <div class="sub-kicker">14 · Investigación</div>
+        <h3>Entrevistas sobre turnos online</h3>
+        <div class="simple-box">
+          <div class="label">En simple</div>
+          <p>Para una entrevista, no preguntes “¿usarías esto?”. Preguntá por la última vez que la persona hizo algo de verdad: qué hizo, con qué, qué le costó. Así te cuenta conducta real y no una opinión inventada.</p>
+        </div>
+        <p class="lead">Preguntas abiertas, sobre conducta pasada concreta («contame la última vez que…»), sin sugerir la respuesta, sin hipotéticos y sin cerrar en sí/no.</p>
+        <div class="interview-grid">
+          <div class="interview-card"><span class="idx">01</span><p>«Contame la última vez que sacaste un turno para un servicio. ¿Cómo lo hiciste, desde que supiste que lo necesitabas hasta que quedó confirmado?»</p></div>
+          <div class="interview-card"><span class="idx">02</span><p>«¿Qué pasos seguiste y qué canales o herramientas usaste (web, app, teléfono, WhatsApp, presencial)? ¿Por qué elegiste ese canal?»</p></div>
+          <div class="interview-card"><span class="idx">03</span><p>«¿Qué te resultó fácil y qué te resultó difícil? ¿Qué hiciste en cada caso?»</p></div>
+          <div class="interview-card"><span class="idx">04</span><p>«¿Qué pasó después de reservar? ¿Cómo supiste que el turno estaba confirmado y qué hiciste para acordarte, cambiarlo o cancelarlo?»</p></div>
+        </div>
+        <div class="probes" aria-label="Repreguntas útiles">
+          <span class="probe">¿Y después?</span>
+          <span class="probe">¿Qué esperabas que pasara?</span>
+          <span class="probe">¿Cómo te diste cuenta?</span>
+          <span class="probe">¿Qué alternativa consideraste?</span>
+        </div>
+        <h4 class="subhead">De sesgadas a neutrales</h4>
+        <div class="table-wrap">
+          <table class="rewrite-table">
+            <thead><tr><th>Pregunta original</th><th>Por qué está sesgada</th><th>Reescritura</th></tr></thead>
+            <tbody>
+              <tr><td>«¿Te parece útil poder sacar turnos online?»</td><td>Es cerrada, hipotética y sugiere que la respuesta correcta es «sí». No revela conducta.</td><td>«Contame la última vez que sacaste un turno. ¿Qué canal usaste y qué pasó?»</td></tr>
+              <tr><td>«¿Usarías una app de turnos?»</td><td>Es hipotética, de sí/no, y presupone adopción. La gente suele responder lo que cree que debería decir.</td><td>«¿Qué usaste la última vez que sacaste un turno? ¿Qué te llevó a elegir esa opción?»</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="closing-line">La guía insiste: evitar «¿usarías…?» y preguntar por la última vez que la persona hizo algo real.</p>
+      </article>
+      <article class="subsection" id="p15">
+        <div class="sub-kicker">15 · Medición</div>
+        <h3>Plan HEART para un servicio de turnos online</h3>
+        <div class="simple-box">
+          <div class="label">En simple</div>
+          <p><strong>HEART</strong> es una lista de cinco cosas que podés medir: felicidad, enganche, adopción, retención y éxito en la tarea. Para cada una definís una meta, una señal observable y una métrica con números. Los números dicen qué pasa; las entrevistas dicen por qué.</p>
+        </div>
+        <p class="lead">HEART = Happiness, Engagement, Adoption, Retention, Task success. Se combina con Goals → Signals → Metrics: primero la meta, después la señal observable y por último la métrica.</p>
+        <div class="table-wrap">
+          <table class="heart-table">
+            <thead><tr><th>Dimensión</th><th>Meta</th><th>Señal</th><th>Métrica</th></tr></thead>
+            <tbody>
+              <tr data-dim="happiness">
+                <td><span class="dim-badge"><span class="dot"></span>Happiness</span></td>
+                <td>Que la persona termine la reserva con confianza y satisfacción.</td>
+                <td>Satisfacción declarada al terminar el flujo.</td>
+                <td>% de respuestas 4-5 en CSAT post-reserva (SUS como complemento).</td>
+              </tr>
+              <tr data-dim="engagement">
+                <td><span class="dim-badge"><span class="dot"></span>Engagement</span></td>
+                <td>Que use las funciones que sostienen la asistencia: recordatorio, confirmación, reprogramación.</td>
+                <td>Interacción con recordatorios y gestión del turno.</td>
+                <td>% de turnos con recordatorio abierto o confirmado.</td>
+              </tr>
+              <tr data-dim="adoption">
+                <td><span class="dim-badge"><span class="dot"></span>Adoption</span></td>
+                <td>Que nuevos usuarios completen su primer turno online.</td>
+                <td>Nuevos usuarios que inician y completan la reserva.</td>
+                <td>% de nuevos usuarios que confirman su primer turno / nuevos usuarios que inician el flujo.</td>
+              </tr>
+              <tr data-dim="retention">
+                <td><span class="dim-badge"><span class="dot"></span>Retention</span></td>
+                <td>Que vuelvan a reservar en el servicio.</td>
+                <td>Reserva repetida por cohorte.</td>
+                <td>% de usuarios con un segundo turno dentro de 6 meses.</td>
+              </tr>
+              <tr data-dim="task">
+                <td><span class="dim-badge"><span class="dot"></span>Task success</span></td>
+                <td>Que completen la reserva de forma eficiente y sin errores.</td>
+                <td>Finalización, tiempo y errores.</td>
+                <td>% de éxito en la tarea de reservar (con tiempo mediano y abandono como apoyo).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h4 class="subhead">El puente cuali-cuanti</h4>
+        <div class="bridge">
+          <div class="bridge-card">
+            <h4>Cuantitativo → cualitativo</h4>
+            <p>El embudo dice <strong>dónde y cuánto</strong>, no <strong>por qué</strong>. Si la adopción cae 30% en «elegir horario», un test moderado o entrevistas explican si faltan horarios, si hay desconfianza, si no se entiende la confirmación o si hay un error técnico. Lo mismo con la retención y el CSAT/SUS: el número no dice qué corregir.</p>
+          </div>
+          <div class="bridge-card">
+            <h4>Cualitativo → cuantitativo</h4>
+            <p>Un insight como «no confío en el turno online» necesita una encuesta, analítica o experimento para saber qué porcentaje lo sufre y cuánto impacta. Sin cuantificación, no se prioriza; sin cualificación, no se entiende.</p>
+          </div>
+        </div>
+        <div class="callout insight">
+          <div class="callout-label">Regla de oro</div>
+          <p>Lo cuantitativo dice <strong>qué y cuánto</strong>; lo cualitativo dice <strong>por qué y cómo</strong>. Se triangulan, no se reemplazan.</p>
+        </div>
+        <div class="note">
+          <span class="note-mark" aria-hidden="true">i</span>
+          <p><strong>Instrumentación sugerida:</strong> embudo <code>booking_started → slot_selected → data_completed → booking_confirmed</code>; eventos <code>reminder_opened</code> y <code>appointment_rescheduled</code>. En un servicio transaccional, Engagement no es «tiempo en la app»: más tiempo no siempre es mejor.</p>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="diccionario">
+      <div class="section-head">
+        <div class="section-kicker">Palabras clave</div>
+        <h2>Diccionario mínimo</h2>
+        <p>Si una palabra te traba, buscá acá. Están las que más aparecen en el examen, explicadas cortas y en simple.</p>
+      </div>
+      <dl class="glossary-grid">
+        <div class="glossary-item"><dt>UX</dt><dd>Todo lo que vive una persona con un producto: antes, durante y después de usarlo.</dd></div>
+        <div class="glossary-item"><dt>UI</dt><dd>La parte visible y táctil: botones, colores, textos y pantallas.</dd></div>
+        <div class="glossary-item"><dt>Usabilidad</dt><dd>Qué tan fácil, rápido y cómodo es lograr algo con un producto.</dd></div>
+        <div class="glossary-item"><dt>Affordance</dt><dd>Lo que un objeto permite hacer. Un botón permite tocarlo.</dd></div>
+        <div class="glossary-item"><dt>Signifier</dt><dd>La señal que avisa que algo se puede hacer. Un botón con relieve “se ve” tocable.</dd></div>
+        <div class="glossary-item"><dt>Heurística</dt><dd>Regla de buena práctica basada en experiencia. No es una ley.</dd></div>
+        <div class="glossary-item"><dt>Evaluación heurística</dt><dd>Revisión de una interfaz por 3 a 5 expertos con una lista de heurísticas.</dd></div>
+        <div class="glossary-item"><dt>Severidad</dt><dd>Qué tan grave es un problema: frecuencia, impacto y persistencia (escala 0-4).</dd></div>
+        <div class="glossary-item"><dt>Prioridad</dt><dd>Qué se arregla primero: severidad + esfuerzo + objetivo del negocio.</dd></div>
+        <div class="glossary-item"><dt>Modelo mental</dt><dd>Lo que el usuario cree que va a pasar cuando usa el sistema.</dd></div>
+        <div class="glossary-item"><dt>Modelo conceptual</dt><dd>La historia que arma el diseñador para explicar cómo funciona el sistema.</dd></div>
+        <div class="glossary-item"><dt>Slip</dt><dd>Querías hacer algo bien, pero te equivocaste de botón o tipeaste mal.</dd></div>
+        <div class="glossary-item"><dt>Mistake</dt><dd>Creíste que había que hacer otra cosa: el plan estaba mal.</dd></div>
+        <div class="glossary-item"><dt>Test de usabilidad</dt><dd>Usuarios reales intentan tareas mientras alguien observa y registra.</dd></div>
+        <div class="glossary-item"><dt>SUS</dt><dd>Cuestionario de 10 ítems para medir usabilidad percibida (puntaje 0-100).</dd></div>
+        <div class="glossary-item"><dt>WCAG</dt><dd>Pautas de accesibilidad web. AA pide 4,5:1 en texto normal.</dd></div>
+        <div class="glossary-item"><dt>ARIA</dt><dd>Atributos para accesibilidad cuando el HTML nativo no alcanza.</dd></div>
+        <div class="glossary-item"><dt>HEART</dt><dd>Marco para medir experiencia: Happiness, Engagement, Adoption, Retention y Task success.</dd></div>
+        <div class="glossary-item"><dt>CSAT</dt><dd>Satisfacción del cliente: cuánto le gustó la experiencia.</dd></div>
+        <div class="glossary-item"><dt>Wireframe</dt><dd>Boceto de la estructura de una pantalla, sin diseño visual.</dd></div>
+        <div class="glossary-item"><dt>Arquitectura de información</dt><dd>Cómo se organizan y nombran los contenidos para que se encuentren.</dd></div>
+        <div class="glossary-item"><dt>Métrica</dt><dd>Número que se mide en el tiempo para saber si algo mejora o empeora.</dd></div>
+      </dl>
+      <div class="note">
+        <span class="note-mark" aria-hidden="true">i</span>
+        <p><strong>Tip:</strong> si no te acordás una definición, pensá en un ejemplo. Un ejemplo bien elegido vale más que una frase memorizada.</p>
+      </div>
+    </section>
+    <section class="section" id="chuleta">
+      <div class="section-head">
+        <div class="section-kicker">Para último momento</div>
+        <h2>Chuleta para el examen</h2>
+        <p>Lo que conviene tener a mano. Si te acordás de estas filas, tenés media prueba resuelta.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="cheat-table">
+          <thead><tr><th>Tema</th><th>Lo que hay que recordar</th><th>Ojo con...</th></tr></thead>
+          <tbody>
+            <tr><td>UX / UI</td><td>UX es la experiencia completa; UI es la capa visual.</td><td>Una UI linda no arregla un flujo roto.</td></tr>
+            <tr><td>5 planos</td><td>Estrategia → alcance → estructura → esqueleto → superficie.</td><td>El error suele estar en estructura o esqueleto.</td></tr>
+            <tr><td>Nielsen</td><td>10 heurísticas y 3 a 5 evaluadores.</td><td>No reemplaza un test con usuarios.</td></tr>
+            <tr><td>Severidad</td><td>Escala 0 a 4: de cosmético a catastrófico.</td><td>Prioridad no es lo mismo que severidad.</td></tr>
+            <tr><td>Slip / mistake</td><td>Slip falla en la ejecución; mistake falla en la intención.</td><td>Se previenen de forma distinta.</td></tr>
+            <tr><td>Entrevistas</td><td>Conducta pasada y preguntas abiertas.</td><td>Evitá “¿usarías…?” y los hipotéticos.</td></tr>
+            <tr><td>5 usuarios</td><td>Detectan cerca del 85% de los problemas de un segmento.</td><td>No es una muestra representativa de toda la población.</td></tr>
+            <tr><td>SUS</td><td>10 ítems, escala 1-5, puntaje final ×2,5.</td><td>Impares: respuesta − 1. Pares: 5 − respuesta.</td></tr>
+            <tr><td>WCAG AA</td><td>4,5:1 para texto normal; 3:1 para texto grande y componentes.</td><td>7:1 es AAA, no AA.</td></tr>
+            <tr><td>ARIA</td><td>Primero HTML nativo; ARIA solo si hace falta.</td><td>ARIA no arregla HTML mal construido.</td></tr>
+            <tr><td>Hick-Hyman</td><td>T = b · log₂(n + 1).</td><td>No justifica la regla de “máximo 3 clics”.</td></tr>
+            <tr><td>HEART</td><td>Happiness, Engagement, Adoption, Retention, Task success.</td><td>Siempre: meta → señal → métrica.</td></tr>
+            <tr><td>Cuanti / cuali</td><td>Cuanti dice qué y cuánto; cuali dice por qué y cómo.</td><td>Se complementan, no se reemplazan.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4 class="subhead">Fórmulas que sí o sí</h4>
+      <div class="formula-list">
+        <div class="formula"><span class="k">SUS</span><span><strong>Puntaje = suma de aportes × 2,5.</strong> Ítems impares: respuesta − 1. Ítems pares: 5 − respuesta.</span></div>
+        <div class="formula"><span class="k">Hick</span><span><strong>T = b · log₂(n + 1).</strong> Más opciones nuevas y parecidas aumentan el tiempo de decisión, pero no de forma proporcional.</span></div>
+        <div class="formula"><span class="k">Éxito</span><span><strong>Tasa de éxito = tareas completadas ÷ tareas intentadas × 100.</strong></span></div>
+        <div class="formula"><span class="k">Sev.</span><span><strong>Severidad de 0 a 4</strong> según frecuencia, impacto y persistencia del problema.</span></div>
+        <div class="formula"><span class="k">HEART</span><span><strong>Meta → Señal → Métrica.</strong> Primero qué querés lograr, después qué se puede observar y al final cómo lo medís.</span></div>
+      </div>
+      <div class="callout insight">
+        <div class="callout-label">Truco final</div>
+        <p>Si en el examen te quedás en blanco, contá el caso con tus palabras y después nombralo con el concepto técnico. Casi siempre suma más un ejemplo claro que una definición perfecta de memoria.</p>
+      </div>
+    </section>
+    <section class="section" id="repaso">
+      <div class="section-head">
+        <div class="section-kicker">Repaso</div>
+        <h2>Ideas clave en 60 segundos</h2>
+        <p>Si te quedás con cinco ideas, que sean estas. Es lo mínimo que hay que tener claro antes de rendir.</p>
+      </div>
+      <div class="review-grid">
+        <div class="review-item"><span class="check">✓</span><span><strong>UX ≠ UI.</strong> La UI es una capa; la experiencia es el resultado completo.</span></div>
+        <div class="review-item"><span class="check">✓</span><span><strong>Heurísticas:</strong> 3-5 evaluadores, severidad 0-4, no reemplazan el test con usuarios.</span></div>
+        <div class="review-item"><span class="check">✓</span><span><strong>5 usuarios:</strong> problemas de un segmento en una ronda, no métricas poblacionales.</span></div>
+        <div class="review-item"><span class="check">✓</span><span><strong>WCAG AA:</strong> 4,5:1 en texto normal; 3:1 en texto grande y componentes.</span></div>
+        <div class="review-item"><span class="check">✓</span><span><strong>HEART:</strong> metas, señales y métricas; siempre combinar el qué con el por qué.</span></div>
+      </div>
+    </section>
+    <footer class="footer">
+      <span>Basado en la <em>Guía integral de UX: cimientos, heurísticas y práctica profesional</em>.</span>
+      <a href="#top" class="back-top">Volver arriba ↑</a>
+    </footer>
+  </main>
+</div>
+<div class="gate-overlay" id="gate" hidden>
+  <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-kicker">Acceso rápido</div>
+    <h2 id="gate-title">¿Quién entrás?</h2>
+    <p id="gate-message">Entrá en 5 segundos y empezá a estudiar.</p>
+    <div class="gate-tabs" role="tablist">
+      <button class="gate-tab active" data-role="student" type="button">Soy alumno</button>
+      <button class="gate-tab" data-role="teacher" type="button">Soy profe</button>
+    </div>
+    <form id="student-form">
+      <div class="field">
+        <label for="student-name">Tu nombre</label>
+        <input id="student-name" type="text" autocomplete="name" placeholder="Ej: Camila" required>
+      </div>
+      <div class="field">
+        <label for="student-code">Código de la clase</label>
+        <input id="student-code" type="text" value="UX2026" autocomplete="off">
+      </div>
+      <button class="btn primary gate-submit" type="submit">Entrar al estudio</button>
+    </form>
+    <form id="teacher-form" hidden>
+      <div class="field">
+        <label for="teacher-pass">Contraseña de profe</label>
+        <input id="teacher-pass" type="password" autocomplete="current-password" placeholder="••••••••" required>
+      </div>
+      <button class="btn primary gate-submit" type="submit">Abrir panel</button>
+    </form>
+    <p class="gate-error" id="gate-error" role="alert"></p>
+    <p class="gate-foot">Sin correos ni cuentas: entrás y listo. Tus datos quedan solo en este dispositivo.</p>
+  </div>
+</div>
+<div class="panel-overlay" id="panel" hidden>
+  <div class="panel-card" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+    <div class="panel-head">
+      <div>
+        <div class="gate-kicker">Solo profe</div>
+        <h2 id="panel-title">Panel de administración</h2>
+        <p>Código, alumnos y resultados: cada cosa en su lugar.</p>
+      </div>
+      <button class="icon-btn" id="panel-close" type="button" aria-label="Cerrar panel">✕</button>
+    </div>
+    <div class="panel-tabs">
+      <button class="panel-tab active" data-view="codigo" type="button">Código</button>
+      <button class="panel-tab" data-view="alumnos" type="button">Alumnos</button>
+      <button class="panel-tab" data-view="resultados" type="button">Resultados</button>
+      <button class="panel-tab" data-view="ajustes" type="button">Ajustes</button>
+    </div>
+    <div class="panel-view" id="view-codigo">
+      <div class="code-box">
+        <div>
+          <span class="gate-kicker">Código de la clase</span>
+          <strong id="panel-code">—</strong>
+          <span class="mini-note" id="panel-code-hint">Generalo y compartilo con los alumnos.</span>
+        </div>
+        <div class="code-box-actions">
+          <button class="btn tiny" id="generate-code" type="button">Generar código</button>
+          <button class="btn tiny" id="copy-code" type="button">Copiar</button>
+        </div>
+      </div>
+      <div class="callout insight">
+        <div class="callout-label">Cómo usarlo</div>
+        <p>Generá el código, copialo y mandalo al grupo. Los alumnos lo escriben una sola vez al entrar; después el página lo recuerda en su dispositivo. Si querés cambiarlo, generá uno nuevo y avisales.</p>
+      </div>
+    </div>
+    <div class="panel-view" id="view-alumnos" hidden>
+      <div class="stats">
+        <div class="stat"><strong id="stat-students">0</strong><span>alumnos</span></div>
+        <div class="stat"><strong id="stat-quizzes">0</strong><span>quizzes completados</span></div>
+        <div class="stat"><strong id="stat-average">—</strong><span>promedio general (de 10)</span></div>
+        <div class="stat"><strong id="stat-last">—</strong><span>último resultado</span></div>
+      </div>
+      <p class="mini-note">Resumen por alumno. Para ver cada intento por separado, abrí la pestaña “Resultados”.</p>
+      <div class="table-wrap" style="max-height:320px;overflow:auto">
+        <table class="panel-table">
+          <thead><tr><th>Alumno</th><th>Intentos</th><th>Promedio</th><th>Último resultado</th></tr></thead>
+          <tbody id="students-body"></tbody>
+        </table>
+      </div>
+      <p class="mini-note" id="students-empty">Todavía no entró ningún alumno en este dispositivo.</p>
+    </div>
+    <div class="panel-view" id="view-resultados" hidden>
+      <p class="mini-note">Cada vez que un alumno completa los 10 preguntas, su resultado queda acá.</p>
+      <div class="table-wrap" style="max-height:320px;overflow:auto">
+        <table class="panel-table">
+          <thead><tr><th>Alumno</th><th>Fecha</th><th>Aciertos</th><th>Respondidas</th></tr></thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+      <p class="mini-note" id="results-empty">Todavía no hay resultados en este dispositivo.</p>
+      <div class="panel-actions">
+        <button class="btn" id="export-csv" type="button">Descargar CSV</button>
+        <button class="btn" id="clear-results" type="button">Borrar resultados</button>
+      </div>
+    </div>
+    <div class="panel-view" id="view-ajustes" hidden>
+      <form id="config-form">
+        <div class="field"><label for="config-code">Código de la clase</label><input id="config-code" type="text" placeholder="Generalo con el botón de abajo"><button class="btn tiny" id="generate-code-settings" type="button" style="margin-top:6px">Generar código nuevo</button></div>
+        <div class="field"><label for="config-message">Mensaje de bienvenida</label><input id="config-message" type="text"></div>
+        <div class="field"><label for="config-password">Contraseña de profe</label><input id="config-password" type="text"></div>
+        <div class="toggle-row"><span>Mostrar “Trampas del examen”</span><input id="config-trampas" type="checkbox"></div>
+        <div class="toggle-row"><span>Mostrar “Diccionario mínimo”</span><input id="config-diccionario" type="checkbox"></div>
+        <div class="toggle-row"><span>Mostrar “Chuleta para el examen”</span><input id="config-chuleta" type="checkbox"></div>
+        <div class="panel-actions">
+          <button class="btn primary" type="submit">Guardar cambios</button>
+          <button class="btn" id="clear-all" type="button">Borrar todos los datos</button>
+          <span class="mini-note" id="config-saved" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+    <div class="panel-note">
+      <strong>Importante:</strong> este panel es rápido y funciona sin servidor. Los datos se guardan en este dispositivo: si cada alumno usa su propio celular, el profe no ve esos resultados. Para ver todo junto desde una sola pantalla hay que conectar una base de datos (por ejemplo Supabase). La contraseña tampoco es seguridad real: alcanza para ordenar el uso en clase, no para proteger información sensible.
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var themeToggle = document.getElementById('theme-toggle');
+    var printBtn = document.getElementById('print-btn');
+    var progressBar = document.getElementById('progress-bar');
+    var scoreEl = document.getElementById('score');
+    var answeredEl = document.getElementById('answered');
+    var quizResult = document.getElementById('quiz-result');
+    var questions = Array.from(document.querySelectorAll('.question'));
+    var quizScore = 0;
+    var quizAnswered = 0;
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      try { localStorage.setItem('ux-theme', theme); } catch (e) {}
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function () {
+        setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+    }
+    if (printBtn) {
+      printBtn.addEventListener('click', function () { window.print(); });
+    }
+
+    function updateProgress() {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - doc.clientHeight;
+      var pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+      progressBar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+
+    var tocLinks = Array.from(document.querySelectorAll('.toc a[href^="#"]'));
+    var sections = Array.from(document.querySelectorAll('section[id], .subsection[id]'));
+    function setActiveToc() {
+      if (!sections.length) return;
+      var y = window.scrollY + 150;
+      var current = sections[0];
+      sections.forEach(function (section) {
+        var top = section.getBoundingClientRect().top + window.scrollY;
+        if (top <= y) current = section;
+      });
+      tocLinks.forEach(function (link) {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current.id);
+      });
+    }
+    window.addEventListener('scroll', setActiveToc, { passive: true });
+    window.addEventListener('resize', setActiveToc);
+    setActiveToc();
+
+    function updateQuizMeta() {
+      scoreEl.textContent = quizScore;
+      answeredEl.textContent = quizAnswered;
+      if (quizAnswered === questions.length) {
+        quizResult.hidden = false;
+        if (quizScore >= 9) {
+          quizResult.textContent = 'Excelente: dominás el banco. Pasá al desarrollo para fijar los fundamentos.';
+        } else if (quizScore >= 7) {
+          quizResult.textContent = 'Muy bien. Repasá las preguntas falladas y volvé a intentarlo.';
+        } else if (quizScore >= 5) {
+          quizResult.textContent = 'Vas bien. Revisá las secciones 2.2, 4.1 y 12 de la guía.';
+        } else {
+          quizResult.textContent = 'Conviene repasar la guía y reintentar. La página está para eso.';
+        }
+        if (window.uxRecordResult) window.uxRecordResult();
+      } else {
+        quizResult.hidden = true;
+      }
+    }
+
+    function revealQuestion(question, chosen) {
+      if (question.dataset.locked === 'true') return;
+      question.dataset.locked = 'true';
+      var correct = question.dataset.answer;
+      var options = Array.from(question.querySelectorAll('.option'));
+      question.classList.add('answered');
+      options.forEach(function (option) {
+        option.disabled = true;
+        if (option.dataset.value === correct) option.classList.add('correct');
+        if (chosen && option.dataset.value === chosen && chosen !== correct) option.classList.add('wrong');
+      });
+      question.querySelector('.answer').hidden = false;
+      var status = question.querySelector('.q-status');
+      if (chosen) {
+        status.textContent = chosen === correct ? 'Correcto' : 'Incorrecto';
+        quizAnswered += 1;
+        if (chosen === correct) quizScore += 1;
+        updateQuizMeta();
+      } else {
+        status.textContent = 'Respuesta mostrada';
+      }
+    }
+
+    questions.forEach(function (question) {
+      question.querySelectorAll('.option').forEach(function (option) {
+        option.addEventListener('click', function () {
+          revealQuestion(question, option.dataset.value);
+        });
+      });
+      var revealBtn = question.querySelector('.reveal');
+      if (revealBtn) {
+        revealBtn.addEventListener('click', function () { revealQuestion(question, null); });
+      }
+    });
+
+    var revealAll = document.getElementById('reveal-all');
+    if (revealAll) {
+      revealAll.addEventListener('click', function () {
+        questions.forEach(function (question) { revealQuestion(question, null); });
+      });
+    }
+
+    var resetQuiz = document.getElementById('reset-quiz');
+    if (resetQuiz) {
+      resetQuiz.addEventListener('click', function () {
+        quizScore = 0;
+        quizAnswered = 0;
+        questions.forEach(function (question) {
+          delete question.dataset.locked;
+          question.classList.remove('answered');
+          question.querySelectorAll('.option').forEach(function (option) {
+            option.disabled = false;
+            option.classList.remove('correct', 'wrong');
+          });
+          question.querySelector('.answer').hidden = true;
+          question.querySelector('.q-status').textContent = '';
+        });
+        if (window.uxMarkReset) window.uxMarkReset();
+        updateQuizMeta();
+        document.getElementById('parte-a').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    updateQuizMeta();
+  })();
+</script>
+<script>
+(function () {
+  var KEY_SESSION = 'ux-session';
+  var KEY_CONFIG = 'ux-config';
+  var KEY_STUDENTS = 'ux-students';
+  var KEY_RESULTS = 'ux-results';
+  var KEY_LASTNAME = 'ux-lastname';
+  var defaults = {
+    code: '',
+    message: 'Entrá en 5 segundos y empezá a estudiar.',
+    password: 'profepato2026sixseven',
+    trampas: true,
+    diccionario: true,
+    chuleta: true
+  };
+
+  function read(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+  function remove(key) {
+    try { localStorage.removeItem(key); } catch (e) {}
+  }
+
+  var config = Object.assign({}, defaults, read(KEY_CONFIG, {}));
+  if (!config.password || config.password === 'profe2026') {
+    config.password = defaults.password;
+    write(KEY_CONFIG, config);
+  }
+  if (config.code === 'UX2026') {
+    config.code = '';
+    write(KEY_CONFIG, config);
+  }
+  var session = read(KEY_SESSION, null);
+  var students = read(KEY_STUDENTS, []);
+  var results = read(KEY_RESULTS, []);
+  var resultSaved = false;
+
+  var gate = document.getElementById('gate');
+  var panel = document.getElementById('panel');
+  var userArea = document.getElementById('user-area');
+  var userChip = document.getElementById('user-chip');
+  var adminBtn = document.getElementById('admin-btn');
+  var gateError = document.getElementById('gate-error');
+  var studentForm = document.getElementById('student-form');
+  var teacherForm = document.getElementById('teacher-form');
+  var studentName = document.getElementById('student-name');
+  var studentCode = document.getElementById('student-code');
+  var teacherPass = document.getElementById('teacher-pass');
+
+  function setError(text) { gateError.textContent = text || ''; }
+
+  function applyConfig() {
+    studentCode.value = config.code;
+    studentCode.placeholder = config.code ? '' : 'Pedilo al profe';
+    document.getElementById('gate-message').textContent = config.message;
+    document.getElementById('panel-code').textContent = config.code || '—';
+    document.getElementById('panel-code-hint').textContent = config.code
+      ? 'Compartilo con los alumnos para que puedan entrar.'
+      : 'Generalo y compartilo con los alumnos.';
+    ['trampas', 'diccionario', 'chuleta'].forEach(function (id) {
+      var visible = config[id] !== false;
+      var section = document.getElementById(id);
+      if (section) section.hidden = !visible;
+      var links = document.querySelectorAll('a[href="#' + id + '"]');
+      for (var i = 0; i < links.length; i++) links[i].hidden = !visible;
+    });
+    document.getElementById('config-code').value = config.code;
+    document.getElementById('config-message').value = config.message;
+    document.getElementById('config-password').value = config.password;
+    document.getElementById('config-trampas').checked = config.trampas !== false;
+    document.getElementById('config-diccionario').checked = config.diccionario !== false;
+    document.getElementById('config-chuleta').checked = config.chuleta !== false;
+  }
+
+  function updateChrome() {
+    if (!session) {
+      userArea.hidden = true;
+      adminBtn.hidden = true;
+      return;
+    }
+    userArea.hidden = false;
+    userChip.textContent = session.role === 'teacher' ? 'Profe' : session.name;
+    adminBtn.hidden = session.role !== 'teacher';
+  }
+
+  function enter(role, name) {
+    session = { role: role, name: name, at: new Date().toISOString() };
+    write(KEY_SESSION, session);
+    if (role === 'student') {
+      write(KEY_LASTNAME, name);
+      if (students.indexOf(name) === -1) {
+        students.push(name);
+        write(KEY_STUDENTS, students);
+      }
+    }
+    setError('');
+    gate.hidden = true;
+    updateChrome();
+    if (role === 'teacher') openPanel();
+  }
+
+  function showGate() {
+    panel.hidden = true;
+    gate.hidden = false;
+    studentName.value = read(KEY_LASTNAME, '');
+    studentCode.value = config.code;
+    setError('');
+  }
+
+  var tabs = document.querySelectorAll('.gate-tab');
+  for (var t = 0; t < tabs.length; t++) {
+    tabs[t].addEventListener('click', function () {
+      var role = this.getAttribute('data-role');
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('active', tabs[i] === this);
+      studentForm.hidden = role !== 'student';
+      teacherForm.hidden = role !== 'teacher';
+      setError('');
+    });
+  }
+
+  studentForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var name = studentName.value.trim();
+    var code = studentCode.value.trim().toUpperCase();
+    if (!name) { setError('Escribí tu nombre para entrar.'); return; }
+    if (!config.code) {
+      setError('El profe todavía no generó el código de la clase. Pedilo y volvé a intentar.');
+      return;
+    }
+    if (code !== String(config.code).toUpperCase()) {
+      setError('Ese código no es de esta clase. Pedile el código correcto al profe.');
+      return;
+    }
+    enter('student', name);
+  });
+
+  teacherForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (teacherPass.value !== config.password) {
+      setError('Contraseña incorrecta.');
+      return;
+    }
+    teacherPass.value = '';
+    enter('teacher', 'Profe');
+  });
+
+  document.getElementById('logout-btn').addEventListener('click', function () {
+    remove(KEY_SESSION);
+    session = null;
+    updateChrome();
+    showGate();
+  });
+
+  function openPanel() {
+    panel.hidden = false;
+    renderPanel();
+  }
+  function closePanel() { panel.hidden = true; }
+
+  adminBtn.addEventListener('click', openPanel);
+  document.getElementById('panel-close').addEventListener('click', closePanel);
+  panel.addEventListener('click', function (event) { if (event.target === panel) closePanel(); });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !panel.hidden) closePanel();
+  });
+
+  var panelTabs = document.querySelectorAll('.panel-tab');
+  function switchView(name) {
+    for (var i = 0; i < panelTabs.length; i++) {
+      panelTabs[i].classList.toggle('active', panelTabs[i].getAttribute('data-view') === name);
+    }
+    ['codigo', 'alumnos', 'resultados', 'ajustes'].forEach(function (view) {
+      document.getElementById('view-' + view).hidden = view !== name;
+    });
+  }
+  for (var p = 0; p < panelTabs.length; p++) {
+    panelTabs[p].addEventListener('click', function () {
+      switchView(this.getAttribute('data-view'));
+    });
+  }
+
+  function generateCode() {
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var code = '';
+    for (var i = 0; i < 6; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+    config.code = code;
+    write(KEY_CONFIG, config);
+    document.getElementById('config-code').value = code;
+    document.getElementById('config-saved').textContent = 'Código generado y guardado ✓';
+    renderPanel();
+    return code;
+  }
+  function copyCode() {
+    var code = config.code;
+    if (!code) { generateCode(); code = config.code; }
+    var button = document.getElementById('copy-code');
+    function done() {
+      button.textContent = 'Copiado ✓';
+      setTimeout(function () { button.textContent = 'Copiar'; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, function () { fallbackCopy(code, done); });
+    } else {
+      fallbackCopy(code, done);
+    }
+  }
+  function fallbackCopy(text, callback) {
+    var input = document.createElement('textarea');
+    input.value = text;
+    input.style.position = 'fixed';
+    input.style.opacity = '0';
+    document.body.appendChild(input);
+    input.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(input);
+    callback();
+  }
+  document.getElementById('generate-code').addEventListener('click', generateCode);
+  document.getElementById('generate-code-settings').addEventListener('click', generateCode);
+  document.getElementById('copy-code').addEventListener('click', copyCode);
+
+  function formatDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '—';
+    return d.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: '2-digit' }) + ' ' + d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function renderPanel() {
+    document.getElementById('panel-code').textContent = config.code || '—';
+    document.getElementById('panel-code-hint').textContent = config.code
+      ? 'Compartilo con los alumnos para que puedan entrar.'
+      : 'Generalo y compartilo con los alumnos.';
+    document.getElementById('stat-students').textContent = students.length;
+    document.getElementById('stat-quizzes').textContent = results.length;
+    var total = 0;
+    results.forEach(function (r) { total += Number(r.score) || 0; });
+    if (results.length) {
+      document.getElementById('stat-average').textContent = (total / results.length).toFixed(1).replace('.', ',');
+      document.getElementById('stat-last').textContent = formatDate(results[results.length - 1].date);
+    } else {
+      document.getElementById('stat-average').textContent = '—';
+      document.getElementById('stat-last').textContent = '—';
+    }
+
+    var summary = {};
+    students.forEach(function (name) {
+      summary[name] = { attempts: 0, total: 0, last: null };
+    });
+    results.forEach(function (r) {
+      if (!summary[r.name]) summary[r.name] = { attempts: 0, total: 0, last: null };
+      summary[r.name].attempts += 1;
+      summary[r.name].total += Number(r.score) || 0;
+      summary[r.name].last = r;
+    });
+    var studentsBody = document.getElementById('students-body');
+    studentsBody.textContent = '';
+    Object.keys(summary).forEach(function (name) {
+      var s = summary[name];
+      var average = s.attempts ? (s.total / s.attempts).toFixed(1).replace('.', ',') : '—';
+      var last = s.last ? s.last.score + '/10 · ' + formatDate(s.last.date) : 'Sin quiz completado';
+      var row = document.createElement('tr');
+      [name, s.attempts, average, last].forEach(function (value) {
+        var cell = document.createElement('td');
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      studentsBody.appendChild(row);
+    });
+    document.getElementById('students-empty').hidden = students.length > 0;
+
+    var resultsBody = document.getElementById('results-body');
+    resultsBody.textContent = '';
+    results.forEach(function (r) {
+      var row = document.createElement('tr');
+      [r.name, formatDate(r.date), r.score, r.answered].forEach(function (value) {
+        var cell = document.createElement('td');
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      resultsBody.appendChild(row);
+    });
+    document.getElementById('results-empty').hidden = results.length > 0;
+  }
+
+  document.getElementById('config-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    config.code = document.getElementById('config-code').value.trim() || defaults.code;
+    config.message = document.getElementById('config-message').value.trim() || defaults.message;
+    config.password = document.getElementById('config-password').value.trim() || defaults.password;
+    config.trampas = document.getElementById('config-trampas').checked;
+    config.diccionario = document.getElementById('config-diccionario').checked;
+    config.chuleta = document.getElementById('config-chuleta').checked;
+    write(KEY_CONFIG, config);
+    applyConfig();
+    renderPanel();
+    document.getElementById('config-saved').textContent = 'Guardado ✓';
+  });
+
+  document.getElementById('export-csv').addEventListener('click', function () {
+    var lines = [['Alumno', 'Fecha', 'Aciertos', 'Respondidas']];
+    results.forEach(function (r) {
+      lines.push([r.name, formatDate(r.date), r.score, r.answered]);
+    });
+    var csv = '\ufeff' + lines.map(function (row) {
+      return row.map(function (value) {
+        return '"' + String(value).replace(/"/g, '""') + '"';
+      }).join(';');
+    }).join('\n');
+    var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = 'resultados-ux.csv';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('clear-results').addEventListener('click', function () {
+    if (!window.confirm('¿Borrar todos los resultados guardados?')) return;
+    results = [];
+    remove(KEY_RESULTS);
+    renderPanel();
+  });
+
+  document.getElementById('clear-all').addEventListener('click', function () {
+    if (!window.confirm('¿Borrar alumnos, resultados y ajustes? Volverá todo al inicio.')) return;
+    [KEY_STUDENTS, KEY_RESULTS, KEY_CONFIG, KEY_LASTNAME, KEY_SESSION].forEach(remove);
+    students = [];
+    results = [];
+    session = null;
+    config = Object.assign({}, defaults);
+    applyConfig();
+    updateChrome();
+    renderPanel();
+    showGate();
+  });
+
+  window.uxMarkReset = function () { resultSaved = false; };
+  window.uxRecordResult = function () {
+    if (resultSaved || !session || session.role !== 'student') return;
+    resultSaved = true;
+    results.push({
+      name: session.name,
+      date: new Date().toISOString(),
+      score: Number(document.getElementById('score').textContent) || 0,
+      answered: Number(document.getElementById('answered').textContent) || 0
+    });
+    write(KEY_RESULTS, results);
+    var message = document.getElementById('quiz-result');
+    if (message && !message.hidden) message.textContent += ' Tu resultado quedó guardado para el profe.';
+  };
+
+  applyConfig();
+  updateChrome();
+  if (session) {
+    gate.hidden = true;
+    if (session.role === 'teacher') openPanel();
+  } else {
+    showGate();
+  }
+})();
+</script>
+</body>
+</html>
